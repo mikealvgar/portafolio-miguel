@@ -84,10 +84,26 @@ export default function Home() {
           <Reveal className="card">
             <div className="card-header">
               <div>
+                <h3 className="heading-md">Desarrollador Frontend Web y Móvil</h3>
+                <p className="text-accent">Gtec Software</p>
+              </div>
+              <span className="card-date">Mar 2025 – Actualidad</span>
+            </div>
+            {/* TODO: agregar las tecnologías de esta etapa; el CV no las indica. */}
+            <ul className="detail-list">
+              <li><strong>Sector Asegurador (GNP) - App de Médicos:</strong> Desarrollo e implementación de funcionalidades para la cotización de operaciones y revisiones médicas, calculando montos dinámicamente según el estado y la póliza del asegurado.</li>
+              <li><strong>Plataformas Fintech (Tekae):</strong> Desarrollo y mantenimiento de la app Tekae pago de servicios.</li>
+              <li><strong>Sector Asegurador (GNP) - Generador de Landing Pages:</strong> Desarrollo de un generador de landing pages mediante un lienzo interactivo tipo Canvas con funcionalidad drag and drop de componentes.</li>
+            </ul>
+          </Reveal>
+
+          <Reveal className="card">
+            <div className="card-header">
+              <div>
                 <h3 className="heading-md">Desarrollador Frontend & Flutter</h3>
                 <p className="text-accent">Stratplus</p>
               </div>
-              <span className="card-date">Jun 2025 – Mar 2026</span>
+              <span className="card-date">2024 – 2025</span>
             </div>
             <ul className="detail-list">
               <li><strong>App de Casino (Arquitectura y Rendimiento):</strong> Diseñé la arquitectura del monorepo que permitió unificar 3 aplicaciones móviles, optimizando las animaciones en Flutter para lograr una <strong>mejor eficiencia</strong> incluso en dispositivos de gama baja.</li>
