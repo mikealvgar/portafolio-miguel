@@ -508,7 +508,8 @@ img {
   color: var(--text-on-color);
 }
 
-.project-item:first-child {
+/* Con un número impar de proyectos, el primero ocupa todo el ancho */
+.project-item:first-child:nth-last-child(odd) {
   grid-column: 1 / -1;
 }
 
@@ -544,6 +545,7 @@ img {
   display: block;
   font-size: clamp(3rem, 8vw, 4.5rem);
   font-weight: 700;
+  margin-bottom: 0.75rem;
   line-height: 1;
   letter-spacing: -0.03em;
 }
@@ -578,7 +580,7 @@ img {
 }
 
 @media (min-width: 768px) {
-  .project-item:first-child .project-body {
+  .project-item:first-child:nth-last-child(odd) .project-body {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
     gap: 2.5rem;
   }

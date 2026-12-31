@@ -16,33 +16,23 @@ export interface Project {
 // TODO: agregar capturas (image) y enlaces (link) cuando existan.
 export const projects: Project[] = [
   {
-    id: 'tekae',
-    name: 'Tekae',
-    sector: 'Fintech',
-    highlight: { value: '35%', label: 'menos tiempo de carga' },
-    problem: 'Había que reducir los tiempos de carga y agilizar el flujo de pagos.',
-    role: 'Lideré la actualización tecnológica del ecosistema en Vue.js y Flutter.',
-    result: 'Una arquitectura base optimizada, con 35% menos tiempo de carga.',
-    technologies: ['Vue.js', 'Flutter']
+    id: 'kamadeva',
+    name: 'Kamadeva System',
+    sector: 'Comercio minorista',
+    highlight: { value: 'POS', label: 'ventas, inventario y caja en un solo sistema' },
+    problem: 'Un comercio necesita controlar ventas, existencias, compras y cortes de caja en un mismo lugar.',
+    role: 'Desarrollé la aplicación en Flutter y la API en NestJS, con PostgreSQL y Prisma.',
+    result: 'Un sistema con punto de venta, cotizaciones, inventario con historial de movimientos, roles de usuario y tablero de indicadores.',
+    technologies: ['Flutter', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma']
   },
   {
-    id: 'gnp',
-    name: 'GNP',
-    sector: 'Seguros',
-    highlight: { value: '40%', label: 'menos tiempo de ingreso de datos' },
-    problem: 'Los clientes dedicaban tiempo a ingresar los datos de su Constancia de Régimen Fiscal.',
-    role: 'Automaticé la captura extrayendo los datos desde el PDF.',
-    result: 'El tiempo de ingreso de datos para los clientes bajó 40%.'
-    // TODO: agregar technologies; el sitio no indica cuáles se usaron en este proyecto.
-  },
-  {
-    id: 'grupo-bal',
-    name: 'Grupo Bal',
-    sector: 'Ganadería',
-    highlight: { value: 'Offline', label: 'operación en zonas sin internet' },
-    problem: 'La operación ocurre en zonas sin internet.',
-    role: 'Desarrollé módulos clave con sincronización offline.',
-    result: 'Se puede trabajar sin conexión y los datos se sincronizan íntegros al reconectar.'
-    // TODO: agregar technologies; el sitio no indica cuáles se usaron en este proyecto.
+    id: 'distribu',
+    name: 'Distribu',
+    sector: 'Distribución y ventas',
+    highlight: { value: 'Mayoreo', label: 'y medio mayoreo en una sola app' },
+    problem: 'Vender al mayoreo implica coordinar productos, almacenes, compras, ventas y clientes.',
+    role: 'Desarrollé la app multiplataforma en Flutter con Clean Architecture y la landing en Astro.',
+    result: 'Una app con ventas, compras, almacenes, kardex y cartera, además de catálogo y cotizaciones para clientes.',
+    technologies: ['Flutter', 'Dart', 'Astro', 'React']
   }
 ];
