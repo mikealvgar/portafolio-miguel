@@ -1,28 +1,50 @@
+import { useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { BookOpen, User } from 'lucide-react';
+import { Menu } from 'lucide-react';
+
+const links = [
+  { to: '/#proyectos', label: 'Proyectos', accent: 'green' },
+  { to: '/#experiencia', label: 'Experiencia', accent: 'green' },
+  { to: '/#stack', label: 'Stack', accent: 'yellow' },
+  { to: '/blog', label: 'Blog', accent: 'violet' },
+  { to: '/#contacto', label: 'Contacto', accent: 'coral' }
+];
 
 export default function Navigation() {
-  const location = useLocation();
-  const isBlog = location.pathname.includes('/blog');
+  const { pathname } = useLocation();
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  const closeMenu = () => {
+    if (menuRef.current?.matches(':popover-open')) menuRef.current.hidePopover();
+  };
 
   return (
-    <nav style={{ padding: '1.5rem 0', borderBottom: '1px solid var(--glass-border)', marginBottom: '3rem' }}>
-      <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}>
-          <div style={{ fontFamily: 'monospace', fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main)', background: 'rgba(255,255,255,0.03)', padding: '0.2rem 0.6rem', borderRadius: '6px', border: '1px solid var(--glass-border)' }}>
-            <span className="text-accent">{'>_'}</span>
-          </div>
-        </Link>
-        
-        <div style={{ display: 'flex', gap: '2rem' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: !isBlog ? 'var(--accent-color)' : 'var(--text-muted)', textDecoration: 'none', fontWeight: 500, transition: 'color 0.2s' }}>
-            <User size={18} /> Portafolio
-          </Link>
-          <Link to="/blog" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: isBlog ? 'var(--accent-color)' : 'var(--text-muted)', textDecoration: 'none', fontWeight: 500, transition: 'color 0.2s' }}>
-            <BookOpen size={18} /> Blog
-          </Link>
+    <header className="site-header">
+      <a href="#contenido" className="skip-link">Saltar al contenido</a>
+      <nav className="container site-nav" aria-label="Principal">
+        <Link to="/" className="logo" aria-label="Inicio">{'>_'}</Link>
+
+        {/* El popover nativo abre, cierra con Escape y gestiona el foco incluso sin JavaScript */}
+        <button type="button" className="nav-toggle" popoverTarget="menu-principal" aria-label="Menú">
+          <Menu size={24} aria-hidden="true" />
+        </button>
+        <div id="menu-principal" ref={menuRef} className="nav-menu" popover="auto">
+          <ul className="nav-links">
+            {links.map(({ to, label, accent }) => (
+              <li key={to}>
+                <Link
+                  to={to}
+                  className={`accent-${accent}`}
+                  aria-current={to === '/blog' && pathname.startsWith('/blog') ? 'page' : undefined}
+                  onClick={closeMenu}
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }

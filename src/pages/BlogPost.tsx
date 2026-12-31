@@ -1,57 +1,67 @@
-import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useContext, useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
-import { Helmet } from 'react-helmet-async';
-import { posts } from '../data/posts';
-import { ArrowLeft, Share2 } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { ArrowLeft } from 'lucide-react';
+import Seo from '../components/Seo';
+import ShareButton from '../components/ShareButton';
+import { fetchPost, InitialPostContext } from '../data/postContent';
+import { formatDate, posts } from '../data/posts';
+import type { Post } from '../data/posts';
+
+const PostBody = ({ post }: { post: Post }) => {
+  const initialPost = useContext(InitialPostContext);
+  const initialMarkdown = initialPost?.id === post.id ? initialPost.markdown : null;
+  const [markdown, setMarkdown] = useState(initialMarkdown);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (initialMarkdown !== null) return;
+    const controller = new AbortController();
+    fetchPost(post.file, controller.signal)
+      .then(setMarkdown)
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
+      });
+    return () => controller.abort();
+  }, [post.file, initialMarkdown]);
+
+  if (failed) return <p role="alert">No se pudo cargar el artículo. Inténtalo más tarde.</p>;
+  if (markdown === null) return <p role="status">Cargando artículo…</p>;
+  return <ReactMarkdown>{markdown}</ReactMarkdown>;
+};
 
 export default function BlogPost() {
   const { id } = useParams();
   const post = posts.find(p => p.id === id);
-  const [content, setContent] = useState('');
-
-  useEffect(() => {
-    if (post) {
-      fetch(`/posts/${post.file}`)
-        .then(res => res.text())
-        .then(text => setContent(text));
-    }
-  }, [post]);
-
-  if (!post) return <div className="container" style={{ padding: '4rem 2rem' }}>Post no encontrado.</div>;
 
   return (
-    <div className="container" style={{ maxWidth: '800px' }}>
-      <Helmet>
-        <title>{post.title} | Miguel Alvarez</title>
-        <meta name="description" content={post.description} />
-        <meta property="og:title" content={post.title} />
-        <meta property="og:description" content={post.description} />
-        <meta property="og:image" content={window.location.origin + post.thumbnail} />
-      </Helmet>
+    <main id="contenido" tabIndex={-1} className="container container-narrow accent-violet">
+      <Link to="/blog" className="back-link">
+        <ArrowLeft size={16} aria-hidden="true" /> Volver al blog
+      </Link>
 
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-        <Link to="/blog" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-muted)', textDecoration: 'none', marginBottom: '2rem' }}>
-          <ArrowLeft size={16} /> Volver al Blog
-        </Link>
-
-        <img src={post.thumbnail} alt={post.title} style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '16px', border: '1px solid var(--glass-border)', marginBottom: '2rem' }} />
-        
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-          <span className="text-accent" style={{ fontWeight: 600 }}>{post.date} &bull; Por Miguel Alvarez</span>
-          <button onClick={() => {
-              if (navigator.share) navigator.share({ title: post.title, url: window.location.href })
-              else navigator.clipboard.writeText(window.location.href).then(() => alert('Enlace copiado!'))
-          }} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontWeight: 600 }}>
-            <Share2 size={18} /> Compartir
-          </button>
-        </div>
-
-        <div className="markdown-body">
-          <ReactMarkdown>{content}</ReactMarkdown>
-        </div>
-      </motion.div>
-    </div>
+      {post ? (
+        <article>
+          <Seo
+            title={`${post.title} | Miguel Alvarez`}
+            description={post.description}
+            image={post.thumbnail}
+            type="article"
+          />
+          <img className="post-banner" src={post.thumbnail} alt="" />
+          <div className="post-toolbar">
+            <p className="post-meta">
+              <time dateTime={post.date}>{formatDate(post.date)}</time> &bull; Por Miguel Alvarez
+            </p>
+            <ShareButton title={post.title} path={`/blog/${post.id}`} />
+          </div>
+          <div className="markdown-body">
+            <PostBody key={post.id} post={post} />
+          </div>
+        </article>
+      ) : (
+        <h1 className="heading-lg">Post no encontrado.</h1>
+      )}
+    </main>
   );
 }
